@@ -9,8 +9,12 @@ import {
   MagnifyingGlassIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline';
-import { useState } from 'react';
-import { setResourceAtom } from '../atoms/swapi';
+import { useEffect, useState } from 'react';
+import {
+  searchInputAtom,
+  setResourceAtom,
+  setSearchAtom,
+} from '../atoms/swapi';
 import { useAtom } from 'jotai';
 
 const navigation: { name: string; id: 'people' | 'films' | 'species' }[] = [
@@ -20,8 +24,18 @@ const navigation: { name: string; id: 'people' | 'films' | 'species' }[] = [
 ];
 
 export const Header = () => {
+  const [searchInput, setSearchInput] = useAtom(searchInputAtom);
   const [, setResource] = useAtom(setResourceAtom);
+  const [, setSearch] = useAtom(setSearchAtom);
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      setSearch(searchInput);
+    }, 400);
+
+    return () => window.clearTimeout(timeout);
+  }, [searchInput, setSearch]);
 
   return (
     <>
@@ -99,6 +113,9 @@ export const Header = () => {
                   <input
                     id="Search"
                     name="Search"
+                    type="text"
+                    value={searchInput}
+                    onChange={(event) => setSearchInput(event.target.value)}
                     placeholder="Search"
                     className="col-start-1 row-start-1 block w-full rounded-md bg-white py-1.5 pr-3 pl-10 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-black sm:pl-9 sm:text-sm/6"
                   />

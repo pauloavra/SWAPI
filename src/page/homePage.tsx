@@ -1,5 +1,5 @@
 import { Pagination } from '../components/pagination';
-import { pageAtom, resourceAtom } from '../atoms/swapi';
+import { pageAtom, resourceAtom, searchAtom } from '../atoms/swapi';
 import { useAtom } from 'jotai';
 import { fetchSwapiResource } from '../api/swapi';
 import { useQuery } from '@tanstack/react-query';
@@ -8,10 +8,11 @@ import { SwapiGrid } from '../components/swapGrid';
 export const HomePage = () => {
   const [resource] = useAtom(resourceAtom);
   const [page, setPage] = useAtom(pageAtom);
+  const [search] = useAtom(searchAtom);
 
   const { data, isPending, isError, error } = useQuery({
-    queryKey: ['swapi', resource, page],
-    queryFn: () => fetchSwapiResource(resource, page),
+    queryKey: ['swapi', resource, page, search],
+    queryFn: () => fetchSwapiResource(resource, page, search),
   });
 
   return (
