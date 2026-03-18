@@ -1,11 +1,19 @@
 import './app.css';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { HomePage } from './page/homePage';
+import { Header } from './components/header';
+
+const queryClient = new QueryClient();
 
 export default function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <h1 className="text-3xl font-bold text-blue-600">
-        React + Vite + Vitest + Tailwind
-      </h1>
-    </div>
+    <QueryClientProvider client={queryClient}>
+      <div className="bg-white">
+        <Header />
+        <main className="pb-24">
+          <HomePage />
+        </main>
+      </div>
+    </QueryClientProvider>
   );
 }
